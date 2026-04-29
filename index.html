@@ -1,1 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry</title>
+<img src="" alt="">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1a0a0f;
+  --rose:#c45072;
+  --blush:#f2c4ce;
+  --petal:#fdeaf0;
+  --gold:#c9954c;
+  --cream:#fdf8f5;
+  --muted:#8c5a6a;
+  --white:#ffffff;
+}
+html{scroll-behavior:smooth;scroll-snap-type:y mandatory}
+body{background:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden;cursor:default}
 
+/* ─── INTRO CURTAIN ─── */
+#curtain{
+  position:fixed;inset:0;z-index:9999;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--ink);
+  transition:opacity 0.8s ease 0.4s, visibility 0.8s ease 0.4s;
+}
+#curtain.gone{opacity:0;visibility:hidden;pointer-events:none}
+.curtain-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1rem,4vw,1.4rem);
+  font-weight:300;letter-spacing:0.25em;
+  color:var(--blush);text-transform:uppercase;
+  text-align:center;
+}
+.curtain-text .line{
+  display:block;overflow:hidden;
+}
+.curtain-text .line span{
+  display:inline-block;
+  transform:translateY(100%);
+  animation:slideIn 0.7s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+.curtain-text .line:nth-child(2) span{animation-delay:0.3s}
+.curtain-text .line:nth-child(3) span{animation-delay:0.6s}
+.curtain-enter-btn{
+  display:block;margin:2.5rem auto 0;
+  background:none;border:1px solid rgba(242,196,206,0.4);
+  color:var(--blush);font-family:'DM Sans',sans-serif;
+  font-size:0.78rem;letter-spacing:0.2em;text-transform:uppercase;
+  padding:14px 36px;cursor:pointer;
+  opacity:0;animation:fadeIn 0.6s ease forwards 1.2s;
+  transition:background 0.2s,color 0.2s,border-color 0.2s;
+}
+.curtain-enter-btn:hover{background:rgba(242,196,206,0.1);border-color:var(--blush)}
+
+/* ─── SECTIONS ─── */
+section{
+  min-height:100vh;scroll-snap-align:start;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:5vh 6vw;position:relative;overflow:hidden;
+}
+
+/* ─── SECTION 1: HERO ─── */
+#s1{background:var(--ink)}
+.s1-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 60% at 50% 50%, #2d0f1c 0%, var(--ink) 100%);
+}
+canvas#starfield{position:absolute;inset:0;width:100%;height:100%;opacity:0.6}
+
+.hero-content{position:relative;z-index:2;text-align:center}
+.hero-eyebrow{
+  font-family:'DM Sans',sans-serif;font-size:0.72rem;letter-spacing:0.35em;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:2rem;opacity:0;
+  animation:fadeUp 0.7s ease forwards 0.2s;
+}
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(6rem,22vw,16rem);
+  font-weight:600;line-height:0.85;
+  color:var(--white);letter-spacing:-0.03em;
+  position:relative;opacity:0;
+  animation:fadeUp 1s cubic-bezier(0.22,1,0.36,1) forwards 0.4s;
+}
+.hero-title::before{
+  content:'SORRY';
+  position:absolute;inset:0;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(196,80,114,0.4);
+  transform:translate(3px,3px);
+  animation:glitchShift 5s ease-in-out infinite 2s;
+}
+@keyframes glitchShift{
+  0%,95%,100%{transform:translate(3px,3px);opacity:0.4}
+  96%{transform:translate(-4px,2px);opacity:0.7;color:rgba(201,149,76,0.3)}
+  97%{transform:translate(6px,-3px);opacity:0.5}
+  98%{transform:translate(-2px,4px);opacity:0.6}
+  99%{transform:translate(3px,3px);opacity:0.4}
+}
+.hero-subtitle{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(1.1rem,3vw,1.6rem);font-weight:300;
+  color:rgba(242,196,206,0.75);letter-spacing:0.05em;
+  margin-top:1.5rem;opacity:0;
+  animation:fadeUp 0.8s ease forwards 0.8s;
+}
+.scroll-hint{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  color:rgba(255,255,255,0.25);font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;
+  opacity:0;animation:fadeIn 1s ease forwards 2s;
+}
+.scroll-arrow{
+  width:1px;height:40px;background:rgba(255,255,255,0.15);
+  position:relative;overflow:hidden;
+}
+.scroll-arrow::after{
+  content:'';position:absolute;top:-40px;left:0;width:1px;height:40px;
+  background:linear-gradient(transparent, rgba(196,80,114,0.8));
+  animation:scrollDrop 1.8s ease-in-out infinite;
+}
+@keyframes scrollDrop{0%{top:-40px}100%{top:40px}}
+
+/* ─── SECTION 2: LETTER ─── */
+#s2{background:var(--cream)}
+.letter-wrapper{
+  max-width:600px;width:100%;
+  background:var(--white);
+  box-shadow:0 20px 80px rgba(26,10,15,0.12), 0 2px 12px rgba(26,10,15,0.06);
+  padding:clamp(2rem,6vw,4rem) clamp(2rem,7vw,4.5rem);
+  position:relative;
+  transform:rotate(-0.5deg);
+  transition:transform 0.4s ease;
+}
+.letter-wrapper:hover{transform:rotate(0deg) scale(1.01)}
+.letter-wrapper::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blush),var(--rose),var(--gold));
+}
+.letter-stamp{
+  position:absolute;top:2rem;right:2rem;
+  width:52px;height:62px;
+  border:1.5px solid var(--blush);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:2px;
+}
+.letter-stamp span{font-size:1.4rem}
+.letter-stamp small{font-size:0.55rem;letter-spacing:0.1em;color:var(--muted);text-transform:uppercase}
+.letter-date{
+  font-size:0.75rem;letter-spacing:0.12em;color:var(--muted);
+  text-transform:uppercase;margin-bottom:2.2rem;
+}
+.letter-greeting{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:600;color:var(--ink);
+  margin-bottom:1.2rem;
+}
+.letter-body{
+  font-size:0.97rem;line-height:1.9;color:#4a2c35;
+}
+.letter-body p{margin-bottom:1.2rem}
+.letter-body em{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1.05rem;color:var(--rose);
+}
+.letter-sign{
+  margin-top:2rem;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:1.3rem;color:var(--ink);
+}
+/* folded corner effect */
+.letter-wrapper::after{
+  content:'';position:absolute;bottom:0;right:0;
+  width:0;height:0;
+  border-style:solid;
+  border-width:0 0 36px 36px;
+  border-color:transparent transparent var(--cream) transparent;
+}
+
+/* ─── SECTION 3: REASONS ─── */
+#s3{background:var(--ink);padding-top:4rem;padding-bottom:4rem}
+.reasons-heading{
+  font-family:'Cormorant Garamond',serif;font-weight:300;
+  font-size:clamp(2rem,6vw,3.5rem);color:var(--white);
+  letter-spacing:-0.01em;text-align:center;margin-bottom:3.5rem;
+  position:relative;
+}
+.reasons-heading em{font-style:italic;color:var(--blush)}
+.reasons-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:1.2rem;max-width:860px;width:100%;
+}
+.reason-card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(242,196,206,0.12);
+  padding:1.6rem 1.8rem;
+  transition:background 0.3s, border-color 0.3s, transform 0.3s;
+  cursor:default;
+}
+.reason-card:hover{
+  background:rgba(196,80,114,0.08);
+  border-color:rgba(196,80,114,0.35);
+  transform:translateY(-4px);
+}
+.reason-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3rem;font-weight:300;
+  color:rgba(196,80,114,0.25);
+  line-height:1;margin-bottom:0.6rem;
+}
+.reason-card:hover .reason-num{color:rgba(196,80,114,0.6)}
+.reason-text{font-size:0.93rem;line-height:1.7;color:rgba(255,255,255,0.65)}
+.reason-card:hover .reason-text{color:rgba(255,255,255,0.85)}
+
+/* ─── SECTION 4: 3D FLIP CARD ─── */
+#s4{background:linear-gradient(160deg,#1a0a0f 0%,#2d0f1c 100%)}
+.flip-section-title{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(1.2rem,4vw,2rem);
+  font-weight:300;color:rgba(242,196,206,0.55);
+  letter-spacing:0.15em;text-transform:uppercase;
+  margin-bottom:3rem;text-align:center;
+}
+.flip-container{
+  width:320px;max-width:90vw;height:420px;
+  perspective:1000px;cursor:pointer;
+}
+.flip-inner{
+  width:100%;height:100%;
+  transform-style:preserve-3d;
+  transition:transform 0.9s cubic-bezier(0.34,1.56,0.64,1);
+  position:relative;
+}
+.flip-container.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{
+  position:absolute;inset:0;
+  backface-visibility:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:2.5rem 2rem;text-align:center;
+  border:1px solid rgba(242,196,206,0.18);
+}
+.flip-front{
+  background:rgba(255,255,255,0.04);
+}
+.flip-back{
+  background:linear-gradient(145deg,#2d0f1c,#1a0a0f);
+  transform:rotateY(180deg);
+  border-color:rgba(201,149,76,0.3);
+}
+.flip-icon{font-size:3.5rem;margin-bottom:1.4rem;display:block}
+.flip-front-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;font-weight:600;color:var(--white);
+  margin-bottom:0.7rem;
+}
+.flip-front-hint{font-size:0.75rem;color:rgba(255,255,255,0.3);letter-spacing:0.12em;text-transform:uppercase;margin-top:1.5rem}
+.flip-back-quote{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1.25rem;font-weight:300;line-height:1.65;
+  color:rgba(242,196,206,0.9);
+}
+.flip-back-attr{
+  margin-top:1.5rem;font-size:0.75rem;letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--gold);
+}
+
+/* ─── SECTION 5: FORGIVE ME FINALE ─── */
+#s7{
+  background:var(--cream);
+  position:relative;overflow:hidden;
+}
+.finale-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.8rem,6vw,3.5rem);
+  font-weight:600;color:var(--ink);
+  text-align:center;margin-bottom:0.8rem;line-height:1.1;
+}
+.finale-sub{
+  font-size:0.9rem;color:var(--muted);text-align:center;
+  letter-spacing:0.06em;margin-bottom:3rem;
+}
+.forgive-btn{
+  display:inline-flex;align-items:center;gap:12px;
+  background:var(--ink);color:var(--white);
+  border:none;padding:18px 44px;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-size:0.9rem;letter-spacing:0.1em;
+  text-transform:uppercase;transition:transform 0.2s,box-shadow 0.2s;
+  box-shadow:0 4px 24px rgba(26,10,15,0.2);
+  position:relative;overflow:hidden;
+}
+.forgive-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,var(--rose),#8b3255);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 0.4s ease;
+}
+.forgive-btn:hover::before{transform:scaleX(1)}
+.forgive-btn span{position:relative;z-index:1}
+.forgive-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(196,80,114,0.35)}
+.forgive-btn:active{transform:scale(0.98)}
+.finale-result{
+  margin-top:2.5rem;text-align:center;
+  opacity:0;transform:translateY(16px);
+  transition:opacity 0.6s ease, transform 0.6s ease;
+  pointer-events:none;
+}
+.finale-result.show{opacity:1;transform:translateY(0);pointer-events:auto}
+.finale-result-title{
+  font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:600;
+  color:var(--rose);margin-bottom:0.5rem;
+}
+.finale-result-sub{font-size:0.9rem;color:var(--muted)}
+
+/* confetti canvas */
+#confetti-canvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:10;
+}
+
+/* ─── COMMON ANIMATIONS ─── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideIn{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+
+/* scroll-triggered reveal */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-d1{transition-delay:0.1s}
+.reveal-d2{transition-delay:0.22s}
+.reveal-d3{transition-delay:0.34s}
+.reveal-d4{transition-delay:0.46s}
+.reveal-d5{transition-delay:0.58s}
+.reveal-d6{transition-delay:0.70s}
+
+/* heartbeat dot nav */
+.dot-nav{
+  position:fixed;right:1.6rem;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:10px;z-index:100;
+}
+.dot{
+  width:7px;height:7px;border-radius:50%;
+  background:rgba(255,255,255,0.2);cursor:pointer;
+  transition:background 0.3s,transform 0.3s;
+}
+.dot.active{background:var(--rose);transform:scale(1.4)}
+.dot:hover{background:rgba(255,255,255,0.5)}
+
+/* mobile adjustments */
+@media(max-width:540px){
+  .letter-stamp{display:none}
+  .flip-container{width:280px;height:380px}
+  .dot-nav{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- CURTAIN -->
+<div id="curtain">
+  <div>
+    <div class="curtain-text">
+      <div class="line"><span>A message</span></div>
+      <div class="line"><span>that needed</span></div>
+      <div class="line"><span>to be said.</span></div>
+    </div>
+    <button class="curtain-enter-btn" onclick="enterSite()">Open ↓</button>
+  </div>
+</div>
+
+<!-- DOT NAV -->
+<nav class="dot-nav" id="dotnav">
+  <div class="dot active" onclick="goTo(0)" title="Begin"></div>
+  <div class="dot" onclick="goTo(1)" title="Letter"></div>
+  <div class="dot" onclick="goTo(2)" title="Reasons"></div>
+  <div class="dot" onclick="goTo(3)" title="Promise"></div>
+  <div class="dot" onclick="goTo(4)" title="Forgive"></div>
+</nav>
+
+<!-- ─── SECTION 1: HERO ─── -->
+<section id="s1">
+  <div class="s1-bg"></div>
+  <canvas id="starfield"></canvas>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Kripya dhyan se padhe</p>
+    <h1 class="hero-title">SORRY</h1>
+    <p class="hero-subtitle">The word that carries everything I feel.</p>
+  </div>
+  <div class="scroll-hint">
+    <span>scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ─── SECTION 2: LETTER ─── -->
+<section id="s2">
+  <div class="letter-wrapper reveal">
+    <div class="letter-stamp"><span>✉</span><small></small></div>
+    <p class="letter-date" id="letter-date">— today —</p>
+    <p class="letter-greeting">Miss PALAK,</p>
+    <div class="letter-body">
+      <p>Kal main kuch jyada hi bol diya  "I'm sorry."</p>
+      <p>The truth is, <em>I messed up.</em> I know it, and I own it completely. No excuses, no deflection. Just me, standing here, telling you that you matter to me far more than my pride ever could.</p>
+      <p>Sabki help karne wali kabhi khud ka bhi toh khayal rakhiye agar nahi rakh pa rahi toh bolo main dhyan rakhunga.</p>
+      
+    </div>
+    <p class="letter-sign">♡</p>
+  </div>
+</section>
+
+<!-- ─── SECTION 3: REASONS ─── -->
+<section id="s3">
+  <h2 class="reasons-heading reveal">Things I'm <em>truly</em> sorry for</h2>
+  <div class="reasons-grid">
+    <div class="reason-card reveal reveal-d1">
+      <div class="reason-num">01</div>
+      <p class="reason-text">Maine aise hi bol diya tha Mujhe nahi pata tha tum gussa ho jaogi. Dobara aisa nahi hoga</p>
+    </div>
+    <div class="reason-card reveal reveal-d2">
+      <div class="reason-num">02</div>
+      <p class="reason-text">HMMMMMM........</p>
+    </div>
+    <div class="reason-card reveal reveal-d3">
+      <div class="reason-num">03</div>
+      <p class="reason-text">Hmmmmmmmmm.....</p>
+    </div>
+    <div class="reason-card reveal reveal-d4">
+      <div class="reason-num">04</div>
+      <p class="reason-text">Hmmmmmmmmmmmm......</p>
+    </div>
+    <div class="reason-card reveal reveal-d5">
+      <div class="reason-num">05</div>
+      <p class="reason-text">Isme kya likhu nahi pata toh tumhari dictionary se "hmmm" likh diya copyright mat marna aur baki upar ke teen agar kabhi galti se mujhse koi galti huyi toh likh dunga. ya bologi toh dusra bana dunga ekdum new.</p>
+    </div>
+    </div>
+  </div>
+</section>
+<div>
+<section id="s4">
+<h2 class="reasons-heading reveal">One Thing you <em>should</em> know</h2>
+  <div class="reasons-grid">
+    <div class="reason-card reveal reveal-d6">
+      <div class="reason-num">01</div>
+      <p class="reason-text">YOU ARE THE BEST. FOR SURE</p>
+      </div>
+      </section>
+
+<!-- ─── SECTION 4: FLIP PROMISE CARD ─── -->
+<section id="s6">
+  <p class="flip-section-title reveal">A promise to you</p>
+  <div class="flip-container reveal" id="flipcard" onclick="document.getElementById('flipcard').classList.toggle('flipped')">
+    <div class="flip-inner">
+      <div class="flip-face flip-front">
+        <span class="flip-icon">🕊️</span>
+        <h3 class="flip-front-title">My promise</h3>
+        <p style="font-size:0.88rem;color:rgba(255,255,255,0.5);line-height:1.7">I will listen more than I speak (agar tum bologi toh, jo ki tum kuch bolti hi nahi ho). Tum jo bologi woh hoga. I will never let pride stand between us.</p>
+        <span class="flip-front-hint">flip to see more →</span>
+      </div>
+      <div class="flip-face flip-back">
+        <span class="flip-icon">🤍</span>
+        <p class="flip-back-quote">ye "kya pata" bas mujhe hi bolti ho ya usse bhi? just for information aise hi ab phirse gussa mat hona SORRY</p>
+        <p class="flip-back-attr">— a sincere promise</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SECTION 5: FINALE ─── -->
+<section id="s7">
+  <canvas id="confetti-canvas"></canvas>
+  <h2 class="finale-title reveal">Will you<br>forgive me?</h2>
+  <p class="finale-sub reveal">"kya pata" mat bolna</p>
+  <button class="forgive-btn reveal" onclick="triggerForgiveness()">
+    <span>✦ Yes, I forgive you ✦</span>
+  </button>
+  <div class="finale-result" id="finale-result">
+    <p class="finale-result-title">Dhanyawad. Hum aapke aabhari hain.🥹</p>
+    <p class="finale-result-sub">You have no idea how much that means.</p>
+  </div>
+</section>
+
+<script>
+/* ─── CURTAIN ─── */
+function enterSite(){
+  document.getElementById('curtain').classList.add('gone');
+  setTimeout(()=>document.getElementById('curtain').remove(),1400);
+}
+setTimeout(()=>enterSite(),4000);
+
+/* ─── LETTER DATE ─── */
+const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const now=new Date();
+document.getElementById('letter-date').textContent=`— ${months[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()} —`;
+
+/* ─── STARFIELD ─── */
+(function(){
+  const c=document.getElementById('starfield');
+  const ctx=c.getContext('2d');
+  let W,H,stars=[];
+  function resize(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight}
+  resize();
+  window.addEventListener('resize',resize);
+  for(let i=0;i<160;i++){
+    stars.push({
+      x:Math.random()*1920,y:Math.random()*1080,
+      r:Math.random()*1.5+0.3,
+      speed:Math.random()*0.3+0.05,
+      opacity:Math.random()*0.7+0.1
+    });
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    for(const s of stars){
+      s.y+=s.speed;
+      if(s.y>H+2){s.y=-2;s.x=Math.random()*W}
+      const pulse=0.5+0.5*Math.sin(Date.now()*0.001+s.x);
+      ctx.beginPath();
+      ctx.arc(s.x%W,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(255,235,245,${s.opacity*pulse})`;
+      ctx.fill();
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ─── SCROLL REVEAL ─── */
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+/* ─── DOT NAV ─── */
+const sections=[...document.querySelectorAll('section')];
+const dots=[...document.querySelectorAll('.dot')];
+function goTo(i){sections[i].scrollIntoView({behavior:'smooth'})}
+const sectionObserver=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const i=sections.indexOf(e.target);
+      dots.forEach(d=>d.classList.remove('active'));
+      if(dots[i])dots[i].classList.add('active');
+    }
+  });
+},{threshold:0.5});
+sections.forEach(s=>sectionObserver.observe(s));
+
+/* ─── CONFETTI ─── */
+function triggerForgiveness(){
+  document.getElementById('finale-result').classList.add('show');
+  document.querySelector('.forgive-btn').disabled=true;
+  document.querySelector('.forgive-btn').style.opacity='0.4';
+  launchConfetti();
+  // gentle heartbeat sound via Web Audio
+  try{
+    const ac=new AudioContext();
+    function heartbeat(){
+      const g=ac.createGain();g.connect(ac.destination);
+      const o=ac.createOscillator();o.connect(g);
+      o.frequency.value=80;g.gain.setValueAtTime(0,ac.currentTime);
+      g.gain.linearRampToValueAtTime(0.18,ac.currentTime+0.05);
+      g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+0.35);
+      o.start(ac.currentTime);o.stop(ac.currentTime+0.35);
+    }
+    heartbeat();setTimeout(heartbeat,280);
+    setTimeout(heartbeat,1200);setTimeout(()=>{heartbeat();setTimeout(heartbeat,280)},1500);
+  }catch(e){}
+}
+
+function launchConfetti(){
+  const canvas=document.getElementById('confetti-canvas');
+  const ctx=canvas.getContext('2d');
+  canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;
+  const W=canvas.width,H=canvas.height;
+  const colors=['#c45072','#f2c4ce','#c9954c','#fdeaf0','#ffffff','#8b3255','#f9c6cf'];
+  const pieces=[];
+  for(let i=0;i<180;i++){
+    pieces.push({
+      x:Math.random()*W,y:-20-Math.random()*H*0.5,
+      w:6+Math.random()*8,h:3+Math.random()*5,
+      r:Math.random()*Math.PI*2,
+      dr:(Math.random()-0.5)*0.15,
+      vx:(Math.random()-0.5)*4,
+      vy:2+Math.random()*5,
+      color:colors[Math.floor(Math.random()*colors.length)],
+      alpha:1
+    });
+  }
+  let frame=0;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    let alive=false;
+    for(const p of pieces){
+      p.x+=p.vx;p.y+=p.vy;p.r+=p.dr;
+      p.vy+=0.08;// gravity
+      if(p.y<H+20)alive=true;
+      if(frame>120)p.alpha=Math.max(0,p.alpha-0.012);
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);
+      ctx.globalAlpha=p.alpha;
+      ctx.fillStyle=p.color;
+      ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+      ctx.restore();
+    }
+    frame++;
+    if(alive||frame<200)requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,W,H);
+  }
+  draw();
+}
+</script>
+</body>
+</html>
